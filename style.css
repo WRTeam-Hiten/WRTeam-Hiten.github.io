@@ -1,7 +1,4 @@
-:root{--bg:#171233;--panel:#261f4d;--line:#453b7a;--text:#f6f4ff;--dim:#c3bde6;--orange:#ff6b8b;--two:#ffc145;--three:#3ee6c4;--on:#1d0d17;--x:#ff6b8b;--y:#ffc145;--z:#3ee6c4}
-:root[data-palette=ocean]{--bg:#06222e;--panel:#0d3444;--line:#1f5a70;--dim:#b4d8e2;--orange:#2fd6e8;--two:#7cf5a8;--three:#8fb4ff;--x:#2fd6e8;--y:#7cf5a8;--z:#8fb4ff}
-:root[data-palette=blender]{--bg:#232326;--panel:#303035;--line:#4a4a52;--dim:#bcbcc4;--orange:#ff8a1f;--two:#ffc04d;--three:#4d9bff;--x:#ff5a6e;--y:#8ccf3f;--z:#4d9bff}
-:root[data-palette=candy]{--bg:#2a0f2e;--panel:#411a47;--line:#6d3575;--dim:#e8c4ec;--orange:#ff77d4;--two:#b69cff;--three:#6fe3ff;--x:#ff77d4;--y:#b69cff;--z:#6fe3ff}
+:root{--bg:#10182b;--panel:#1a2440;--line:#32406a;--text:#f5f1e8;--dim:#b7bdd0;--orange:#e0b36a;--two:#f4dcae;--three:#84b9c0;--on:#1a1408;--x:#e0b36a;--y:#f4dcae;--z:#84b9c0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--bg);color:var(--text);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
@@ -91,12 +88,11 @@ h1 span:not(:has(span)){display:inline-block}
 .chips li:nth-child(3n+2) button{border-left-color:var(--two)}
 .chips li:nth-child(3n) button{border-left-color:var(--three)}
 .card:hover{box-shadow:0 0 0 3px var(--orange),0 18px 40px #0008}
-#palette{position:fixed;left:14px;bottom:14px;z-index:6;display:flex;gap:8px;padding:8px;border-radius:30px;background:#0009}
-#palette button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}
-#palette button[aria-pressed=true]{border-color:#fff}
 #apps h3{font-size:1.5rem}
 .lead{color:var(--dim);max-width:62ch;margin:8px 0 26px}
 .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
 .phones img{width:100%;display:block;border-radius:30px}
 .phones figcaption{text-align:center;color:var(--dim);margin-top:8px}
 @media(max-width:760px){.phones{grid-template-columns:repeat(2,1fr)}}
+#up{position:fixed;left:14px;bottom:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid var(--orange);background:var(--panel);color:var(--orange);font-size:1.2rem;cursor:pointer}
+#up[hidden]{display:none}
