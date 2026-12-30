@@ -30,25 +30,92 @@ if (on) {
   Motion.press(".button", el => { Motion.animate(el, { scale: 0.92 }); return () => Motion.animate(el, { scale: 1 }, { type: "spring", bounce: 0.6 }); });
 }
 
-// Render the hero picture tile by tile, from the middle out, like Blender does.
-function renderShot(src) {
-  if (!on) { $("#shot").src = src; return; }
-  anime.animate("#tiles i", {
-    opacity: [{ to: 1, duration: 180 }],
-    delay: anime.stagger(18, { grid: [12, 7], from: "center" }),
-    onComplete: () => {
-      $("#shot").src = src;
-      $("#shot").decode().catch(() => {}).then(() => anime.animate("#tiles i", {
-        opacity: 0, duration: 120, delay: anime.stagger(28, { grid: [12, 7], from: "center" })
-      }));
-    }
+// The hero picture breaks into pieces and rebuilds as the next one.
+const COLS = 8, ROWS = 6;
+let breaking = false;
+const scatter = () => anime.random(-280, 280);
+function paint(img) {
+  const box = $("#render"), W = box.clientWidth, H = box.clientHeight;
+  const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
+  $$("#tiles i").forEach((t, i) => Object.assign(t.style, {
+    backgroundImage: `url("${img.src}")`,
+    backgroundSize: `${w}px ${h}px`,
+    backgroundPosition: `${(W - w) / 2 - (i % COLS) * W / COLS}px ${(H - h) / 2 - Math.floor(i / COLS) * H / ROWS}px`
+  }));
+}
+function rebuild(done) {
+  anime.animate("#tiles i", { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, duration: 800,
+    delay: anime.stagger(30, { grid: [COLS, ROWS], from: "center" }), ease: "outBack", onComplete: done });
+}
+function finish() {
+  $("#shot").style.visibility = "";
+  anime.utils.set("#tiles i", { opacity: 0 });
+  breaking = false;
+}
+async function renderShot(src) {
+  const shot = $("#shot");
+  if (!on) { shot.src = src; return; }
+  breaking = true;
+  const next = Object.assign(new Image(), { src });
+  try { await shot.decode(); await next.decode(); } catch { shot.src = src; breaking = false; return; }
+  paint(shot);
+  anime.utils.set("#tiles i", { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 });
+  shot.style.visibility = "hidden";
+  anime.animate("#tiles i", { x: scatter, y: scatter, rotate: scatter, scale: 0.3, opacity: 0, duration: 550, delay: anime.stagger(8), ease: "inQuad",
+    onComplete: () => { shot.src = next.src; paint(next); rebuild(finish); } });
+}
+
+// Best projects in a ring that can be dragged. A click opens the project.
+function ring(projects) {
+  const best = ["Castle Village", "Game Map", "Floating Island", "Rocket", "Robot", "Donut", "Car", "Mini Room"];
+  const rot = $("#rot"), box = $("#ring");
+  best.forEach((title, i) => {
+    const n = projects.findIndex(p => p.title === title);
+    if (n < 0) return;
+    const b = Object.assign(document.createElement("button"), { type: "button" });
+    b.dataset.n = n;
+    b.style.transform = `rotateY(${i * 360 / best.length}deg) translateZ(var(--r))`;
+    b.append(Object.assign(document.createElement("img"), { src: projects[n].image, alt: title, draggable: false, loading: "lazy" }));
+    b.onclick = e => { if (e.detail === 0) $$("#grid .card")[n].click(); };
+    rot.append(b);
   });
+  const idle = on ? 0.15 : 0;
+  let angle = 0, speed = idle, x = null, moved = 0, hit = null;
+  const draw = () => rot.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${angle}deg)`;
+  box.onpointerdown = e => { x = e.clientX; moved = 0; speed = 0; hit = e.target.closest("button"); box.setPointerCapture(e.pointerId); };
+  box.onpointermove = e => {
+    if (x === null) return;
+    speed = (e.clientX - x) * 0.3; angle += speed; moved += Math.abs(e.clientX - x); x = e.clientX; draw();
+  };
+  box.onpointerup = () => { if (x !== null && moved < 6 && hit) $$("#grid .card")[hit.dataset.n].click(); x = null; };
+  box.onpointercancel = () => x = null;
+  const spin = () => {
+    if (x === null) { speed = on ? speed + (idle - speed) * 0.03 : 0; angle += speed; draw(); }
+    requestAnimationFrame(spin);
+  };
+  draw();
+  spin();
+}
+
+// Confetti after a message is sent.
+function party(from) {
+  if (!on) return;
+  const r = from.getBoundingClientRect();
+  for (let i = 0; i < 80; i++) {
+    const bit = Object.assign(document.createElement("i"), { className: "bit" });
+    bit.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top}px;background:${["#e8470c", "#ff7a2f", "#3b4bff", "#ffc400"][i % 4]}`;
+    document.body.append(bit);
+    const x = anime.random(-320, 320), y = anime.random(-280, -40);
+    Motion.animate(bit, { x: [0, x * 0.7, x], y: [0, y, y + 260], rotate: [0, anime.random(-500, 500)], opacity: [1, 1, 0] },
+      { duration: 1.8, ease: "easeOut" }).then(() => bit.remove());
+  }
 }
 
 function home(projects) {
-  $("#tiles").innerHTML = "<i></i>".repeat(84);
+  $("#tiles").innerHTML = "<i></i>".repeat(COLS * ROWS);
   let n = 0;
   $("#render").onclick = () => {
+    if (breaking) return;
     n = (n + 1) % projects.length;
     renderShot(projects[n].image);
     $("#shot").alt = projects[n].title;
@@ -98,6 +165,7 @@ function home(projects) {
     layout ? layout.update(apply, { duration: 700, ease: "inOutQuart" }) : apply();
   });
 
+  ring(projects);
   if (!on) return;
   const { chars } = anime.splitText("#name", { chars: true });
   anime.createTimeline()
@@ -105,10 +173,15 @@ function home(projects) {
     .add("#role", { innerHTML: anime.scrambleText(), duration: 1400 }, 500);
   Motion.animate(".tile", { opacity: [0, 1], y: [40, 0], scale: [0.94, 1] }, { delay: Motion.stagger(0.1), type: "spring", bounce: 0.35 });
   anime.animate(".floor", { backgroundPositionY: ["0px, 0px", "60px, 0px"], duration: 1600, loop: true, ease: "linear" });
-  const first = $("#shot").getAttribute("src");
-  $$("#tiles i").forEach(t => t.style.opacity = 1);
-  anime.animate("#tiles i", { opacity: 0, duration: 150, delay: anime.stagger(40, { grid: [12, 7], from: "center", start: 300 }) });
-
+  // Build the first picture from pieces.
+  const shot = $("#shot");
+  breaking = true;
+  shot.style.visibility = "hidden";
+  shot.decode().then(() => {
+    paint(shot);
+    anime.utils.set("#tiles i", { x: scatter, y: scatter, rotate: scatter, scale: 0.3, opacity: 0 });
+    rebuild(finish);
+  }).catch(finish);
   Motion.inView(".phones", () => {
     anime.animate(".phones figure", { y: [120, 0], rotate: [(el, i) => (i % 2 ? 8 : -8), 0], opacity: [0, 1], delay: anime.stagger(130), ease: "outBack", duration: 900 });
   });
