@@ -19,7 +19,7 @@ section,main,footer{max-width:1180px;margin:auto;padding:40px 24px}
 :focus-visible{outline:3px solid var(--z);outline-offset:3px}
 .hero{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center;min-height:82vh;position:relative}
 .hero>div:not(.floor){position:relative}
-.floor{position:absolute;left:-50vw;right:-50vw;bottom:-60px;height:55%;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 60px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 100%;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000);opacity:.7}
+.floor{position:absolute;left:-50vw;right:-50vw;bottom:0;height:45%;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 60px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 100%;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000);opacity:.7}
 h1{font-size:clamp(3rem,7vw,5.6rem);font-weight:800;margin-bottom:18px}
 #name .char{display:inline-block}
 #role{font-size:1.3rem;color:var(--dim);margin-bottom:28px;min-height:4.1em;max-width:30ch}
@@ -94,3 +94,9 @@ h1 span:not(:has(span)){display:inline-block}
 #palette{position:fixed;left:14px;bottom:14px;z-index:6;display:flex;gap:8px;padding:8px;border-radius:30px;background:#0009}
 #palette button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 #palette button[aria-pressed=true]{border-color:#fff}
+#apps h3{font-size:1.5rem}
+.lead{color:var(--dim);max-width:62ch;margin:8px 0 26px}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+.phones img{width:100%;display:block;border-radius:30px}
+.phones figcaption{text-align:center;color:var(--dim);margin-top:8px}
+@media(max-width:760px){.phones{grid-template-columns:repeat(2,1fr)}}

@@ -123,6 +123,9 @@ function home(projects) {
   anime.animate("#tiles i", { opacity: 0, duration: 150, delay: anime.stagger(40, { grid: [12, 7], from: "center", start: 300 }) });
   Motion.scroll(Motion.animate("#render", { y: [0, 120], rotate: [0, 3] }, { ease: "linear" }), { target: $(".hero"), offset: ["start start", "end start"] });
 
+  Motion.inView(".phones", () => {
+    anime.animate(".phones figure", { y: [120, 0], rotate: [(el, i) => (i % 2 ? 8 : -8), 0], opacity: [0, 1], delay: anime.stagger(130), ease: "outBack", duration: 900 });
+  });
   cards.forEach(card => {
     card.style.opacity = 0;
     const stop = Motion.inView(card, () => {
