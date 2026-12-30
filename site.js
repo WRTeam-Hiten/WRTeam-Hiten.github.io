@@ -23,7 +23,7 @@ if (on) {
   Motion.scroll(Motion.animate("#progress", { scaleX: [0, 1] }, { ease: "linear" }));
   if ($(".split")) {
     const { chars } = anime.splitText(".split", { chars: true });
-    anime.animate(chars, { y: ["1em", 0], rotate: [-25, 0], opacity: [0, 1], delay: anime.stagger(50), ease: "outBack", duration: 700 });
+    anime.animate(chars, { opacity: [0, 1], delay: anime.stagger(25), ease: "outQuad", duration: 500 });
   }
   Motion.inView("footer", () => { Motion.animate("footer > *", { opacity: [0, 1], scale: [0.6, 1] }, { delay: Motion.stagger(0.1), type: "spring", bounce: 0.5 }); });
   Motion.hover(".button", el => { Motion.animate(el, { scale: 1.08 }, { type: "spring" }); return () => Motion.animate(el, { scale: 1 }, { type: "spring" }); });
@@ -167,21 +167,9 @@ function home(projects) {
 
   ring(projects);
   if (!on) return;
-  const { chars } = anime.splitText("#name", { chars: true });
-  anime.createTimeline()
-    .add(chars, { y: [-120, 0], rotate: [() => anime.random(-90, 90), 0], opacity: [0, 1], ease: "outElastic(1, .6)", duration: 1200, delay: anime.stagger(45) })
-    .add("#role", { innerHTML: anime.scrambleText(), duration: 1400 }, 500);
-  Motion.animate(".tile", { opacity: [0, 1], y: [40, 0], scale: [0.94, 1] }, { delay: Motion.stagger(0.1), type: "spring", bounce: 0.35 });
+  // Calm start: a soft fade only, nothing jumps or bounces.
+  Motion.animate(".tile", { opacity: [0, 1] }, { duration: 0.5 });
   anime.animate(".floor", { backgroundPositionY: ["0px, 0px", "60px, 0px"], duration: 1600, loop: true, ease: "linear" });
-  // Build the first picture from pieces.
-  const shot = $("#shot");
-  breaking = true;
-  shot.style.visibility = "hidden";
-  shot.decode().then(() => {
-    paint(shot);
-    anime.utils.set("#tiles i", { x: scatter, y: scatter, rotate: scatter, scale: 0.3, opacity: 0 });
-    rebuild(finish);
-  }).catch(finish);
   Motion.inView(".phones", () => {
     anime.animate(".phones figure", { y: [120, 0], rotate: [(el, i) => (i % 2 ? 8 : -8), 0], opacity: [0, 1], delay: anime.stagger(130), ease: "outBack", duration: 900 });
   });
