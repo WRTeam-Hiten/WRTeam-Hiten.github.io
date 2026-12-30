@@ -96,3 +96,5 @@ h1 span:not(:has(span)){display:inline-block}
 @media(max-width:760px){.phones{grid-template-columns:repeat(2,1fr)}}
 #up{position:fixed;left:14px;bottom:14px;z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid var(--orange);background:var(--panel);color:var(--orange);font-size:1.2rem;cursor:pointer}
 #up[hidden]{display:none}
+.contact{scroll-margin-top:12px}
+.phones img{aspect-ratio:360/754}
