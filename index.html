@@ -7,24 +7,27 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310182b'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23e0b36a'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div id="progress"></div>
 <header class="top"><a class="brand" href="index.html">Hiten Vaghjiyani</a><nav><a href="index.html" aria-current=page>Projects</a><a href="#apps">Apps</a><a href="about.html">About me</a><a href="#contact">Contact</a></nav></header>
 
 <section class="hero">
-  <div class="floor" aria-hidden="true"></div>
-  <div>
+  <div class="tile intro">
+    <p class="hi">Hi, I am</p>
     <h1 id="name">Hiten Vaghjiyani</h1>
     <p id="role">Flutter developer who builds 3D worlds in Blender</p>
-    <a class="button" href="#work">See my projects</a> <a class="button ghost" href="about.html">About me</a>
+    <div><a class="button" href="#work">See my projects</a> <a class="button ghost" href="about.html">About me</a></div>
   </div>
-  <button id="render" type="button" aria-label="Show the next render">
+  <button class="tile" id="render" type="button" aria-label="Show the next render">
     <img id="shot" src="media/20_castle_village.jpg" alt="Castle Village render">
     <span id="tiles" aria-hidden="true"></span>
     <span id="caption">Castle Village. Click to render the next one.</span>
   </button>
+  <a class="tile apps" href="#apps"><b>Flutter app design</b><span><img src="media/app_home.jpg" alt=""><img src="media/app_explore.jpg" alt=""></span></a>
+  <a class="tile num" href="#work"><b>20</b>3D projects</a>
+  <a class="tile talk" href="#contact"><b>Have some work for me?</b><span>Contact me</span></a>
 </section>
 <section id="apps">
   <h2 class="title">Flutter app design</h2>
@@ -62,7 +65,7 @@
 <button id="toggle" type="button"></button>
 <script src="https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js"></script>
-<script src="site.js?v=7"></script>
+<script src="site.js?v=8"></script>
 <script>
 const projects = [
   {"title": "Castle Village", "text": "A castle scene with a village, windmill, market stall and tents.", "image": "media/20_castle_village.jpg"},

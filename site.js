@@ -103,11 +103,11 @@ function home(projects) {
   anime.createTimeline()
     .add(chars, { y: [-120, 0], rotate: [() => anime.random(-90, 90), 0], opacity: [0, 1], ease: "outElastic(1, .6)", duration: 1200, delay: anime.stagger(45) })
     .add("#role", { innerHTML: anime.scrambleText(), duration: 1400 }, 500);
+  Motion.animate(".tile", { opacity: [0, 1], y: [40, 0], scale: [0.94, 1] }, { delay: Motion.stagger(0.1), type: "spring", bounce: 0.35 });
   anime.animate(".floor", { backgroundPositionY: ["0px, 0px", "60px, 0px"], duration: 1600, loop: true, ease: "linear" });
   const first = $("#shot").getAttribute("src");
   $$("#tiles i").forEach(t => t.style.opacity = 1);
   anime.animate("#tiles i", { opacity: 0, duration: 150, delay: anime.stagger(40, { grid: [12, 7], from: "center", start: 300 }) });
-  Motion.scroll(Motion.animate("#render", { y: [0, 120], rotate: [0, 3] }, { ease: "linear" }), { target: $(".hero"), offset: ["start start", "end start"] });
 
   Motion.inView(".phones", () => {
     anime.animate(".phones figure", { y: [120, 0], rotate: [(el, i) => (i % 2 ? 8 : -8), 0], opacity: [0, 1], delay: anime.stagger(130), ease: "outBack", duration: 900 });

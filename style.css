@@ -1,4 +1,4 @@
-:root{--bg:#10182b;--panel:#1a2440;--line:#32406a;--text:#f5f1e8;--dim:#b7bdd0;--orange:#e0b36a;--two:#f4dcae;--three:#84b9c0;--on:#1a1408;--x:#e0b36a;--y:#f4dcae;--z:#84b9c0}
+:root{--bg:#f3f2ee;--panel:#ffffff;--line:#e0ded7;--text:#111114;--dim:#5c5b63;--orange:#e8470c;--two:#ff7a2f;--three:#3b4bff;--on:#ffffff;--x:#e8470c;--y:#ff7a2f;--z:#3b4bff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--bg);color:var(--text);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
@@ -98,3 +98,39 @@ h1 span:not(:has(span)){display:inline-block}
 #up[hidden]{display:none}
 .contact{scroll-margin-top:12px}
 .phones img{aspect-ratio:360/754}
+h1,h1 span:not(:has(span)){padding-bottom:.1em}
+body{background:var(--bg)}
+h1,h1 span:not(:has(span)),.stats b{background:none;color:var(--text)}
+.button:not(.ghost),.filters [aria-pressed=true],form button{background:var(--orange);border-color:var(--orange)}
+#caption{color:#fff;border-radius:10px;left:10px;bottom:10px}
+.hero{display:grid;grid-template-columns:repeat(4,1fr);grid-template-areas:"intro intro shot shot" "intro intro shot shot" "apps num talk talk";grid-auto-rows:minmax(180px,auto);gap:16px;min-height:0;padding-top:8px}
+.floor{display:none}
+.tile{border-radius:26px;overflow:hidden;position:relative;text-decoration:none;color:var(--text)}
+.hero>div.intro{grid-area:intro;background:var(--panel);padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hi{font-size:1.3rem;font-weight:600;margin-bottom:10px}
+.hero h1{font-size:clamp(3rem,6vw,5.2rem);letter-spacing:-.02em}
+#role{min-height:3.2em;margin-bottom:22px}
+#render{grid-area:shot;aspect-ratio:auto;border:0;min-height:376px}
+#shot,#render video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tiles{z-index:1}#caption{z-index:2}
+.apps{grid-area:apps;background:#3b4bff;color:#fff;padding:18px 18px 0;height:230px}
+.apps b,.talk b,.num b{font-family:"Bricolage Grotesque",sans-serif;display:block;line-height:1.05}
+.apps b{font-size:1.4rem}
+.apps span{display:flex;gap:10px;margin-top:14px}
+.apps img{width:calc(50% - 5px);border-radius:18px;align-self:flex-start}
+.num{grid-area:num;background:#111114;color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.num b{font-size:5.6rem}
+.talk{grid-area:talk;background:var(--orange);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.talk b{font-size:clamp(1.8rem,3.2vw,2.8rem)}
+.card{border-radius:20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr 1fr;grid-template-areas:"intro intro" "shot shot" "apps num" "talk talk"}.hero>div.intro{padding:26px}#render{min-height:230px}}
+.hero{align-items:stretch;grid-auto-rows:minmax(165px,auto)}
+.hero>div.intro{padding:28px 36px}
+.hi{margin-bottom:4px}
+.hero h1{font-size:clamp(2.8rem,5.4vw,4.4rem);margin-bottom:8px;padding-bottom:0}
+#role{font-size:1.15rem;min-height:0;margin-bottom:18px;max-width:34ch}
+#render{min-height:0;height:100%}
+.intro .button{margin:0 4px 6px 0}
+.apps{height:auto;min-height:210px;max-height:230px}
+.num b{font-size:4.6rem}
+@media(max-width:760px){#render{height:230px}.apps,.num{min-height:200px}}
