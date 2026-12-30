@@ -5,6 +5,27 @@ const on = window.anime && window.Motion && (saved ? saved === "on" : !matchMedi
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
+// Colour palettes: the visitor's choice is remembered.
+const palettes = { sunset: ["Sunset", "#ff6b8b", "#ffc145"], ocean: ["Ocean", "#2fd6e8", "#7cf5a8"], blender: ["Blender", "#ff8a1f", "#4d9bff"], candy: ["Candy", "#ff77d4", "#b69cff"] };
+const bar = Object.assign(document.createElement("div"), { id: "palette" });
+function paint(key) {
+  document.documentElement.dataset.palette = key;
+  [...bar.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.key === key));
+  try { localStorage.setItem("palette", key); } catch {}
+}
+for (const [key, [name, a, b]] of Object.entries(palettes)) {
+  const button = Object.assign(document.createElement("button"), { type: "button", title: name + " colours" });
+  button.setAttribute("aria-label", name + " colours");
+  button.dataset.key = key;
+  button.style.background = `linear-gradient(135deg, ${a} 50%, ${b} 50%)`;
+  button.onclick = () => { paint(key); if (on) Motion.animate(button, { scale: [1.6, 1] }, { type: "spring", bounce: 0.6 }); };
+  bar.append(button);
+}
+document.body.append(bar);
+let choice = "sunset";
+try { choice = localStorage.getItem("palette") || choice; } catch {}
+paint(palettes[choice] ? choice : "sunset");
+
 $("#toggle").textContent = on ? "Turn animations off" : "Turn animations on";
 $("#toggle").onclick = () => {
   try { localStorage.setItem("anim", on ? "off" : "on"); } catch {}
