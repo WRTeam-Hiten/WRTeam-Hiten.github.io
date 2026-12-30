@@ -63,3 +63,14 @@ footer{text-align:center;padding:90px 24px;display:flex;flex-direction:column;al
 .big{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
 #toggle{position:fixed;right:14px;bottom:14px;z-index:6;background:#161618;color:var(--text);border:1px solid var(--line);border-radius:30px;padding:8px 14px;font:.85rem "Instrument Sans",sans-serif;cursor:pointer}
 @media(max-width:760px){.hero,.intro,.path li{grid-template-columns:1fr}.card:first-child{grid-column:auto;grid-row:auto}.hero{min-height:0}}
+.contact{max-width:1100px;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.contact>div>p{color:var(--dim);margin-top:8px}
+#form{background:#29292d;border:1px solid var(--line);border-radius:14px;padding:12px 28px 24px}
+select{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit;font:inherit}
+.chips{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:10px}
+.chips button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:6px;padding:10px 16px;font:inherit;cursor:pointer}
+.chips button:hover{border-color:var(--orange)}
+.services{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.services li{background:var(--panel);border-top:4px solid var(--orange);border-radius:8px;padding:18px}
+.services p{color:var(--dim);margin-top:8px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}

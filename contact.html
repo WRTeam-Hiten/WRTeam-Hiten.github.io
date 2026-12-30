@@ -6,32 +6,45 @@
 <title>Contact Hiten Vaghjiyani</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="progress"></div>
 <header class="top"><a class="brand" href="index.html">Hiten Vaghjiyani</a><nav><a href="index.html">Projects</a><a href="about.html">About me</a><a href="contact.html" aria-current=page>Contact</a></nav></header>
 <main class="contact">
+<div>
 <h1 class="split">Contact me</h1>
-<p>Have a Flutter or 3D job? Send me the details.</p>
+<p>Tell me about your app, design or 3D idea. Your message comes straight to my email.</p>
+<p class="pick">Pick what you need:</p>
+<ul class="chips"><li><button type="button" data-work="UI design">UI design</button></li><li><button type="button" data-work="App design">App design</button></li><li><button type="button" data-work="Flutter app development">Flutter app development</button></li><li><button type="button" data-work="Full stack app development">Full stack app development</button></li><li><button type="button" data-work="3D design">3D design</button></li></ul>
+</div>
   <form id="form" action="https://formsubmit.co/vaghjiyanihiten6@gmail.com" method="POST">
     <input type="hidden" name="_cc" value="hiten.wrteam@gmail.com">
     <input type="hidden" name="_subject" value="New work request from your website">
     <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off">
     <label>Your name<input name="name" required></label>
     <label>Your email<input type="email" name="email" required></label>
+    <label>Type of work<select name="work" required><option value="" disabled selected>Choose one</option><option>UI design</option><option>App design</option><option>Flutter app development</option><option>Full stack app development</option><option>3D design</option><option>Something else</option></select></label>
     <label>About the work<textarea name="message" rows="6" required></textarea></label>
     <button>Send message</button>
     <p id="status" role="status"></p>
   </form>
 </main>
 
-<footer><p class="big">Or email me</p><p><a href="mailto:vaghjiyanihiten6@gmail.com">vaghjiyanihiten6@gmail.com</a><br><a href="mailto:hiten.wrteam@gmail.com">hiten.wrteam@gmail.com</a></p></footer>
 <button id="toggle" type="button"></button>
 <script src="https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js"></script>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 <script>
+document.querySelectorAll("[data-work]").forEach(b => b.onclick = () => {
+  document.querySelector("[name=work]").value = b.dataset.work;
+  document.querySelector("[name=name]").focus();
+  if (on) Motion.animate("[name=work]", { scale: [1.06, 1] }, { type: "spring", bounce: 0.6 });
+});
+if (on) {
+  anime.animate(".chips li", { x: [-60, 0], opacity: [0, 1], delay: anime.stagger(90, { start: 300 }), ease: "outBack" });
+  Motion.animate("#form > label, #form > button", { opacity: [0, 1], y: [30, 0] }, { delay: Motion.stagger(0.09, { startDelay: 0.2 }), type: "spring", bounce: 0.3 });
+}
 const form = document.getElementById("form");
 const status = document.getElementById("status");
 
@@ -51,7 +64,7 @@ form.addEventListener("submit", async e => {
     status.textContent = "Thank you! Your message was sent.";
     form.reset();
   } catch {
-    status.textContent = "Sorry, the message was not sent. Please email me directly.";
+    status.textContent = "Sorry, the message was not sent. Please try again in a few minutes.";
   }
   button.disabled = false;
 });

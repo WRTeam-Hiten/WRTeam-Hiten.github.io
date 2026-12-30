@@ -122,6 +122,10 @@ function about() {
   anime.animate(anime.createDrawable(".wire path"), { draw: ["0 0", "0 1"], duration: 1600, delay: anime.stagger(250), ease: "inOutQuad", loop: true, alternate: true, loopDelay: 800 });
   anime.animate(".wire", { y: [-10, 10], duration: 2400, loop: true, alternate: true, ease: "inOutSine" });
   anime.animate(".tags span", { scale: [0, 1], delay: anime.stagger(90, { start: 500 }), ease: "outBack" });
+  $$(".services li").forEach((li, i) => {
+    li.style.opacity = 0;
+    const stop = Motion.inView(li, () => { Motion.animate(li, { opacity: [0, 1], y: [60, 0], rotate: [-6, 0] }, { delay: i * 0.08, type: "spring", bounce: 0.4 }); stop(); });
+  });
   $$(".stats b").forEach(el => Motion.inView(el, () => {
     Motion.animate(0, Number(el.dataset.n), { duration: 1.5, onUpdate: v => el.textContent = Math.round(v) + (el.dataset.s || "") });
   }));
