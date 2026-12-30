@@ -4,70 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiten Vaghjiyani - Flutter Developer and 3D Artist</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#0e1014;color:#eceef2;font-family:system-ui,sans-serif;line-height:1.5}
-  header{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;position:relative;overflow:hidden}
-  h1{font-size:clamp(2.2rem,8vw,5rem);position:relative}
-  h1 .word{display:inline-block;white-space:nowrap}
-  h1 .letter{display:inline-block}
-  header p{color:#a5abb8;font-size:1.15rem;position:relative}
-  .shape{position:absolute;border:2px solid #ff8a2a;opacity:.3;width:70px;height:70px}
-  main{max-width:1100px;margin:auto;padding:24px;display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-  .card{background:#181b22;border:0;border-radius:14px;overflow:hidden;color:inherit;font:inherit;text-align:left;cursor:pointer}
-  .card h2,.card span{display:block;padding:0 16px}
-  .card h2{font-size:1.1rem;padding-top:12px}
-  .card span{color:#a5abb8;padding-bottom:16px}
-  .pic{aspect-ratio:4/3;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252a35,#3a2b22);color:#c9ced8}
-  dialog{margin:auto;border:0;border-radius:14px;background:#181b22;color:inherit;width:min(900px,92vw);max-height:92vh;padding:0}
-  dialog::backdrop{background:rgba(0,0,0,.8)}
-  dialog .pic{max-height:70vh;object-fit:contain}
-  dialog div.text{padding:16px}
-  dialog button{margin-top:12px;padding:8px 18px;border:0;border-radius:8px;background:#ff8a2a;color:#111;font:inherit;cursor:pointer}
-  nav{position:absolute;top:0;right:0;padding:18px 24px;display:flex;gap:20px;z-index:2}
-  nav a{color:#eceef2;text-decoration:none}
-  nav a:hover{color:#ff8a2a}
-  section{max-width:1100px;margin:auto;padding:24px}
-  section h2{margin-bottom:8px}
-  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-  .tags span{border:1px solid #ff8a2a;border-radius:20px;padding:4px 14px}
-  footer a.hire{color:#111}
-  .hire{display:inline-block;margin-top:14px;background:#ff8a2a;color:#111;padding:10px 22px;border-radius:8px;text-decoration:none}
-  footer a{color:#ff8a2a}
-  footer .hire{color:#111}
-  footer{text-align:center;color:#a5abb8;padding:60px 24px}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
+<div id="progress"></div>
+<header class="top"><a class="brand" href="index.html">Hiten Vaghjiyani</a><nav><a href="index.html" aria-current=page>Projects</a><a href="about.html">About me</a><a href="contact.html">Contact</a></nav></header>
 
-<nav><a href="#about-me">About</a><a href="#grid">3D Projects</a><a href="contact.html">Contact</a></nav>
-
-<header>
-  <h1 id="name">Hiten Vaghjiyani</h1>
-  <p id="about">Flutter Developer | 3D work in Blender on the side</p>
-</header>
-
-<section id="about-me">
-  <h2>About me</h2>
-  <p>I am a Flutter developer with more than 1 year of experience. I also create 3D work in Blender on the side.</p>
-  <div class="tags"><span>Flutter</span><span>Dart</span><span>Blender</span><span>3D art</span></div>
+<section class="hero">
+  <div class="floor" aria-hidden="true"></div>
+  <div>
+    <h1 id="name">Hiten Vaghjiyani</h1>
+    <p id="role">Flutter developer who builds 3D worlds in Blender</p>
+    <a class="button" href="#work">See my projects</a> <a class="button ghost" href="about.html">About me</a>
+  </div>
+  <button id="render" type="button" aria-label="Show the next render">
+    <img id="shot" src="media/20_castle_village.jpg" alt="Castle Village render">
+    <span id="tiles" aria-hidden="true"></span>
+    <span id="caption">Castle Village. Click to render the next one.</span>
+  </button>
 </section>
+<main id="work">
+  <h2 class="title">My 3D projects</h2>
+  <div class="filters"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="video" aria-pressed="false">Videos</button><button type="button" data-f="still" aria-pressed="false">Pictures</button></div>
+  <div id="grid"></div>
+</main>
+<dialog id="viewer"><div id="big"></div><div class="text"><h2 id="bigTitle"></h2><p id="bigText"></p><form method="dialog"><button class="button">Close</button></form></div></dialog>
 
-<section><h2>My 3D projects</h2></section>
-<main id="grid"></main>
-
-<dialog id="viewer">
-  <div id="big"></div>
-  <div class="text"><h2 id="bigTitle"></h2><p id="bigText"></p><form method="dialog"><button>Close</button></form></div>
-</dialog>
-
-<footer>Have some work for me?<br><a class="hire" href="contact.html">Contact me</a><p style="margin-top:20px"><a href="mailto:vaghjiyanihiten6@gmail.com">vaghjiyanihiten6@gmail.com</a><br><a href="mailto:hiten.wrteam@gmail.com">hiten.wrteam@gmail.com</a></p></footer>
-
+<footer><p class="big">Have some work for me?</p><a class="button" href="contact.html">Contact me</a><p><a href="mailto:vaghjiyanihiten6@gmail.com">vaghjiyanihiten6@gmail.com</a><br><a href="mailto:hiten.wrteam@gmail.com">hiten.wrteam@gmail.com</a></p></footer>
+<button id="toggle" type="button"></button>
 <script src="https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js"></script>
+<script src="site.js?v=2"></script>
 <script>
-// ADD NEW PROJECTS AT THE TOP. Put the files in the "media" folder.
-// "video" is optional.
 const projects = [
   {"title": "Castle Village", "text": "A castle scene with a village, windmill, market stall and tents.", "image": "media/20_castle_village.jpg"},
   {"title": "Castle Video", "text": "A video of the castle scene.", "image": "media/18_castle_life.jpg", "video": "media/19_castle_video.mp4"},
@@ -90,83 +60,7 @@ const projects = [
   {"title": "Desk Lamp", "text": "A lamp with warm light.", "image": "media/02_desk_lamp.jpg"},
   {"title": "Coffee Mug", "text": "A blue coffee mug.", "image": "media/01_coffee_mug.jpg"}
 ];
-
-function picture(p) {
-  const el = document.createElement(p.image ? "img" : "div");
-  el.className = "pic";
-  if (p.image) { el.src = p.image; el.alt = p.title; el.loading = "lazy"; }
-  else el.textContent = "Your picture here";
-  return el;
-}
-
-const grid = document.getElementById("grid");
-const viewer = document.getElementById("viewer");
-viewer.onclose = () => document.getElementById("big").replaceChildren();
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const hasMotion = !calm && window.Motion;
-const hasAnime = !calm && window.anime;
-
-projects.forEach(p => {
-  const card = document.createElement("button");
-  card.className = "card";
-  const h = document.createElement("h2"); h.textContent = (p.video ? "\u25B6 " : "") + p.title;
-  const s = document.createElement("span"); s.textContent = p.text;
-  card.append(picture(p), h, s);
-  grid.append(card);
-
-  card.onclick = () => {
-    let big = picture(p);
-    if (p.video) {
-      big = document.createElement("video");
-      big.className = "pic"; big.src = p.video; big.poster = p.image;
-      big.controls = big.autoplay = big.muted = big.loop = big.playsInline = true;
-    }
-    document.getElementById("big").replaceChildren(big);
-    document.getElementById("bigTitle").textContent = p.title;
-    document.getElementById("bigText").textContent = p.text;
-    viewer.showModal();
-    if (hasMotion) Motion.animate(viewer, { opacity: [0, 1], scale: [0.85, 1] }, { duration: 0.3 });
-  };
-
-  // Motion: cards appear on scroll and grow on mouse over
-  if (hasMotion) {
-    card.style.opacity = 0;
-    Motion.inView(card, () => {
-      Motion.animate(card, { opacity: [0, 1], y: [50, 0] }, { duration: 0.6 });
-    }, { amount: 0.2 });
-    Motion.hover(card, () => {
-      Motion.animate(card, { scale: 1.04 });
-      return () => Motion.animate(card, { scale: 1 });
-    });
-  }
-});
-
-// Anime.js: name letters drop in, shapes spin in the background
-if (hasAnime) {
-  const name = document.getElementById("name");
-  const words = name.textContent.split(" ");
-  name.setAttribute("aria-label", name.textContent);
-  name.textContent = "";
-  words.forEach((w, i) => {
-    const word = document.createElement("span");
-    word.className = "word"; word.ariaHidden = "true";
-    [...w].forEach(c => {
-      const l = document.createElement("span");
-      l.className = "letter"; l.textContent = c; word.append(l);
-    });
-    name.append(word, i < words.length - 1 ? " " : "");
-  });
-  anime.animate(".letter", { translateY: [-60, 0], opacity: [0, 1], delay: anime.stagger(70), duration: 900, ease: "outElastic(1, .6)" });
-  anime.animate("#about", { opacity: [0, 1], translateY: [20, 0], delay: 800, duration: 700 });
-
-  const header = document.querySelector("header");
-  [[8,15],[82,20],[15,72],[75,70],[48,8]].forEach(([x, y], i) => {
-    const d = document.createElement("div");
-    d.className = "shape"; d.style.left = x + "%"; d.style.top = y + "%";
-    header.prepend(d);
-    anime.animate(d, { rotate: 360, translateY: [-15, 15], duration: 6000 + i * 900, loop: true, alternate: true, ease: "inOutSine" });
-  });
-}
+home(projects);
 </script>
 </body>
 </html>
