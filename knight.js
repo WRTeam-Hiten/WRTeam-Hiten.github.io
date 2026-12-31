@@ -21,7 +21,7 @@ new IntersectionObserver(async ([e], seen) => {
       "three/addons/postprocessing/EffectComposer.js", "three/addons/postprocessing/RenderPass.js",
       "three/addons/postprocessing/UnrealBloomPass.js", "three/addons/postprocessing/OutputPass.js"].map(m => import(m)));
     const draco = new DRACOLoader().setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.179.1/examples/jsm/libs/draco/gltf/");
-    const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync("media/knight.glb");
+    const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync("media/knight.glb?v=2");
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
