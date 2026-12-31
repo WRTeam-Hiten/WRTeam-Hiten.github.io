@@ -65,36 +65,87 @@ async function renderShot(src) {
     onComplete: () => { shot.src = next.src; paint(next); rebuild(finish); } });
 }
 
-// Best projects in a ring that can be dragged. A click opens the project.
+// Best projects on a stage: big middle card, two peeking on each side.
 function ring(projects) {
-  const best = ["Castle Village", "Game Map", "Floating Island", "Rocket", "Robot", "Donut", "Car", "Mini Room"];
-  const rot = $("#rot"), box = $("#ring");
-  best.forEach((title, i) => {
-    const n = projects.findIndex(p => p.title === title);
-    if (n < 0) return;
-    const b = Object.assign(document.createElement("button"), { type: "button" });
-    b.dataset.n = n;
-    b.style.transform = `rotateY(${i * 360 / best.length}deg) translateZ(var(--r))`;
-    b.append(Object.assign(document.createElement("img"), { src: projects[n].image, alt: title, draggable: false, loading: "lazy" }));
-    b.onclick = e => { if (e.detail === 0) $$("#grid .card")[n].click(); };
+  const best = ["Castle Village", "Game Map", "Rocket", "Castle Video", "Floating Island", "Bowling", "Robot Walk"];
+  const list = best.map(t => projects.findIndex(p => p.title === t)).filter(n => n >= 0);
+  const box = $("#ring"), rot = $("#rot"), dots = $("#dots");
+  const open = n => $$("#grid .card")[n].click();
+  const make = (tag, props) => Object.assign(document.createElement(tag), props);
+  let cur = 0, seen = false, glow = 0;
+  const sec = $("#best"), backs = $$("#glow img");
+  sec.classList.toggle("live", !!on);
+  const cards = list.map((n, i) => {
+    const p = projects[n], b = make("button", { type: "button", ariaLabel: p.title });
+    const t = make("span", { className: "tilt" });
+    b.append(t);
+    t.append(make("img", { src: p.image, alt: "", draggable: false, decoding: "async" }));
+    if (p.video) t.append(make("video", { src: p.video, muted: true, loop: true, playsInline: true, preload: "none" }), make("em", { textContent: "Video" }));
+    b.onclick = e => { if (e.detail === 0) i === cur ? open(n) : go(i); };
     rot.append(b);
+    const d = make("button", { type: "button", ariaLabel: "Show " + p.title });
+    d.onclick = () => go(i);
+    d.append(make("img", { src: p.image, alt: "", loading: "lazy" }), make("i", {}));
+    d.lastChild.onanimationend = () => go(cur + 1);   // the bar is the timer
+    dots.append(d);
+    return b;
   });
-  const idle = on ? 0.15 : 0;
-  let angle = 0, speed = idle, x = null, moved = 0, hit = null;
-  const draw = () => rot.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${angle}deg)`;
-  box.onpointerdown = e => { x = e.clientX; moved = 0; speed = 0; hit = e.target.closest("button"); box.setPointerCapture(e.pointerId); };
+  function show() {
+    const len = cards.length;
+    cards.forEach((b, i) => {
+      let d = ((i - cur) % len + len) % len;
+      if (d > len / 2) d -= len;
+      const a = Math.abs(d), s = Math.sign(d);
+      b.style.transform = `perspective(1400px) translateX(${s * (a > 1 ? 84 : a * 56)}%) rotateY(${-s * Math.min(a, 2) * 24}deg) scale(${1 - Math.min(a, 3) * 0.17})`;
+      b.style.zIndex = 10 - a;
+      b.style.opacity = a > 2 ? 0 : 1;
+      b.style.pointerEvents = a > 2 ? "none" : "";
+      b.tabIndex = a ? -1 : 0;
+      b.classList.toggle("front", !a);
+      const v = b.querySelector("video");
+      if (v) {
+        clearTimeout(b.later);
+        if (!a && seen && on) b.later = setTimeout(() => v.play().then(() => b.classList.add("playing")).catch(() => {}), 900);
+        else { v.pause(); b.classList.remove("playing"); }
+      }
+    });
+    const p = projects[list[cur]];
+    if (backs[glow].getAttribute("src") !== p.image) {
+      glow ^= 1; backs[glow].src = p.image;
+      backs.forEach((g, i) => g.classList.toggle("lit", i === glow));
+    }
+    const now = $(".now"); now.classList.remove("in"); void now.offsetWidth; now.classList.add("in");
+    $("#bt").textContent = p.title;
+    $("#bx").textContent = p.text;
+    [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === cur));
+    const d = dots.children[cur];
+    dots.scrollTo({ left: d.offsetLeft - (dots.clientWidth - d.clientWidth) / 2, behavior: "smooth" });
+  }
+  function go(i) { cur = (i + cards.length) % cards.length; show(); }
+  $("#prev").onclick = () => go(cur - 1);
+  $("#next").onclick = () => go(cur + 1);
+  $("#bo").onclick = () => open(list[cur]);
+  sec.onkeydown = e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); };
+  // Waits while the mouse is on the picture, and the front picture leans toward it.
+  const lean = (x, y) => { rot.style.setProperty("--x", x); rot.style.setProperty("--y", y); };
+  box.onpointerenter = e => { if (e.pointerType === "mouse") sec.classList.add("held"); };
+  box.onpointerleave = () => { sec.classList.remove("held"); lean(0, 0); };
   box.onpointermove = e => {
+    if (e.pointerType !== "mouse" || !on) return;
+    const r = rot.getBoundingClientRect(), c = v => Math.max(-0.5, Math.min(0.5, v));
+    lean(c((e.clientX - r.left) / r.width - 0.5), c((e.clientY - r.top) / r.height - 0.5));
+  };
+  let x = null, hit = null;
+  box.onpointerdown = e => { x = e.clientX; hit = e.target.closest("#rot button"); };
+  box.onpointerup = e => {
     if (x === null) return;
-    speed = (e.clientX - x) * 0.3; angle += speed; moved += Math.abs(e.clientX - x); x = e.clientX; draw();
+    const dx = e.clientX - x; x = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    else if (hit) { const i = cards.indexOf(hit); i === cur ? open(list[i]) : go(i); }
   };
-  box.onpointerup = () => { if (x !== null && moved < 6 && hit) $$("#grid .card")[hit.dataset.n].click(); x = null; };
   box.onpointercancel = () => x = null;
-  const spin = () => {
-    if (x === null) { speed = on ? speed + (idle - speed) * 0.03 : 0; angle += speed; draw(); }
-    requestAnimationFrame(spin);
-  };
-  draw();
-  spin();
+  new IntersectionObserver(([e]) => { if (e.isIntersecting !== seen) { seen = e.isIntersecting; sec.classList.toggle("seen", seen); show(); } }, { threshold: 0.4 }).observe(box);
+  show();
 }
 
 // Confetti after a message is sent.

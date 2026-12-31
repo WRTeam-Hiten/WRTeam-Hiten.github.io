@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310182b'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23e0b36a'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <div id="progress"></div>
@@ -37,9 +37,16 @@
   <a class="button" href="https://coursebliz.web.app" target="_blank" rel="noopener">Try the live demo</a>
 </section>
 <section id="best">
-  <h2 class="title">My best work</h2>
-  <p class="lead">Drag to spin. Click a picture to open it.</p>
-  <div id="ring"><div id="rot"></div></div>
+  <div class="stage">
+    <div id="glow" aria-hidden="true"><img alt=""><img alt=""></div>
+    <h2 class="title">My best work</h2>
+    <div id="ring"><div id="rot"></div>
+      <div class="now"><div><h3 id="bt"></h3><p id="bx"></p></div><button type="button" id="bo" class="button">View project</button></div>
+      <button type="button" id="prev" class="arrow" aria-label="Previous project">&#8249;</button>
+      <button type="button" id="next" class="arrow" aria-label="Next project">&#8250;</button>
+    </div>
+    <div id="dots"></div>
+  </div>
 </section>
 <main id="work">
   <h2 class="title">My 3D projects</h2>
@@ -70,7 +77,7 @@
 <button id="toggle" type="button"></button>
 <script src="https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=14"></script>
 <script>
 const projects = [
   {"title": "Castle Village", "text": "A castle scene with a village, windmill, market stall and tents.", "image": "media/20_castle_village.jpg"},
