@@ -67,7 +67,7 @@ async function renderShot(src) {
 
 // Best projects on a stage: big middle card, two peeking on each side.
 function ring(projects) {
-  const best = ["Castle Village", "Game Map", "Rocket", "Castle Video", "Floating Island", "Bowling", "Robot Walk"];
+  const best = [...projects.filter(p => p.best).map(p => p.title), "Castle Village", "Game Map", "Rocket", "Castle Video", "Floating Island", "Bowling", "Robot Walk"];
   const list = best.map(t => projects.findIndex(p => p.title === t)).filter(n => n >= 0);
   const box = $("#ring"), rot = $("#rot"), dots = $("#dots");
   const open = n => $$("#grid .card")[n].click();
@@ -163,6 +163,7 @@ function party(from) {
 }
 
 function home(projects) {
+  $(".num b").textContent = projects.length;
   $("#tiles").innerHTML = "<i></i>".repeat(COLS * ROWS);
   let n = 0;
   $("#render").onclick = () => {
